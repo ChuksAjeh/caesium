@@ -157,7 +157,10 @@ Ideas from a design review that I have not yet decided on:
 - A Python analysis layer over the outputs (bars, latency
   histograms, execution costs), using an embedded database such
   as DuckDB.
-- A FIX session layer alongside the binary protocol.
+- A full FIX session (logon, heartbeats, sequence numbers,
+  resend) at the gateway. The design so far uses FIX only as a
+  message format for orders, with compact binary messages inside
+  the engine and for published market data.
 - Recovery from a snapshot when the listener detects a gap.
 - An order-record export from the journal.
 - Databento as an additional order-level data source.
